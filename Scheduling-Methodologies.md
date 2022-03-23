@@ -6,5 +6,5 @@
 
 ## Multilevel Priority (ML)
 
-### Links
+## Links
 [Home page](https://github.com/Kraw616/CSI350_OS_Project1/wiki)
