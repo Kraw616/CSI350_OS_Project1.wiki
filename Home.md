@@ -1,4 +1,4 @@
-# Welcome to the CSI350_OS_Project1 wiki!
+# Welcome to the CSI350 Operating Systems Project #1 wiki!
 Author: Jacob Krawitz
 
 ## Summary:
