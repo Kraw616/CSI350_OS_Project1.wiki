@@ -1,5 +1,11 @@
 ## Data Storage Components
 
+For FIFO, a queue is used to store the processes that need work done so that the first process that comes in is the first process to be finished.
+
+A list is used to store the four processors, so it can be easily iterated through and indexed.
+
+To be continued/changed...?
+
 ## Pieces of Functionality
 
 ## Code Organization
