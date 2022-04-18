@@ -19,9 +19,7 @@ them as they arrive in the system.
 Algorithms:
 
 1. First In First Out (FIFO)
-2. Shortest Job First (SJF)
-3. Round Robin (RR)
-4. Multiple-Level (ML)
+2. Shortest Remaining Time (SRT)
 
 ## Links:
 - [Scheduling Methodologies](https://github.com/Kraw616/CSI350_OS_Project1/wiki/Scheduling-Methodologies)
