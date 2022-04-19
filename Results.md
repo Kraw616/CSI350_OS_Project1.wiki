@@ -3,6 +3,8 @@ Overall, there are a couple of anomalies in my results that likely stem from som
 
 The main consistency is that, as predicted, SRT gave significantly lower wait time than FIFO in Scenarios 1-3. This makes sense because SJR (which is non-preemptive SRT) always gives the shortest wait time for processes if they all arrive at the same time. Sadly, we cannot compare Scenario 4, but I would imagine the wait time would be less that FIFO scenario 4.
 
+One oddity that may point to an error in my program is that the average service time differs from scenarios 1&2 and scenarios 3&4. I would predict that this number stays the same, because it is the average service time of the processes which is determined before the simulation even happens. 
+
 
 
 ## Results
