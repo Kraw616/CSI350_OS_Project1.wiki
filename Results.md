@@ -1,12 +1,13 @@
 ## Overall Description
 
-TT = turnaround time
-WT = wait time
-ST = service time
-AT = arrival time
-MR = memory requirement
 
-## FIFO
+## Results
+- TT = turnaround time
+- WT = wait time
+- ST = service time
+- AT = arrival time
+- MR = memory requirement
+### FIFO
 
 | Scenario | Seed | Total TT | Avg. TT | Avg. WT | # CS | Avg. ST | Avg. AT | Avg. MR |
 | :------: | :--: | :------: | :-----: | :-----: | :--: | :-----: | :-----: | :-----: |
@@ -15,7 +16,7 @@ MR = memory requirement
 |    3     |  5   |17248511330|344970226|5425610650| 54 |         |         |         |
 |    4     |  5   |9596548466 |191930969|3958315426| 54 |         |         |         |
 
-## SRT
+### SRT
 
 | Scenario | Seed | Total TT | Avg. TT | Avg. WT | # CS | Avg. ST | Avg. AT | Avg. MR |
 | :------: | :--: | :------: | :-----: | :-----: | :--: | :-----: | :-----: | :-----: |
