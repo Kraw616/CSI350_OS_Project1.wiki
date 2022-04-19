@@ -59,7 +59,6 @@ As you can see, average memory requirement did not change because a range betwee
 ***NOTE: These data are from <ins>seed 5</ins>.**
 
 ### FIFO Comparison
-1.
 <img width="363" alt="image" src="https://user-images.githubusercontent.com/90266389/164115333-a78115b2-211c-4cc5-9b5c-4f5133574a20.png">
 
 Fig 1. Graphical comparison of the FIFO algorithm and all the scenarios. Graphed are total turnaround times, average turnaround times, and average wait times. 
@@ -67,28 +66,24 @@ Fig 1. Graphical comparison of the FIFO algorithm and all the scenarios. Graphed
 As you can see, the scenario had a large effect on these output statistics. From scenario 1-3, total turnaround time increases, indicating that the simulation took longer. This makes sense, as in scenario 2 there were some processors that could not fit processes, so they had to be idle until another processor with more space filled up. In scenario 3, it took longer for the system because some of the processor had slower speeds. However, as mentioned before, data for scenario 4 suggests that it performed faster than the other scenarios, which is unlikely. In my mind, it makes sense that scenario 1 and 3 had shorter wait times that 2 because in 2 sometimes a process would have to wait in the system until a processor with enough space opened up, which may have taken many cycles.
 
 ### FIFO vs. SRT **(left bars/purple bars = FIFO, right/green bars = SRT)**
-2.
 <img width="364" alt="image" src="https://user-images.githubusercontent.com/90266389/164115355-ef1d6670-a44a-4206-8c8e-7a47e3176024.png">
 
 Fig 2. Graphs the three main statistics of FIFO and SRT scheduling in scenarios 1-3 (because SRT scenario 4 is unavailable). The data in this graph is "zoomed in" in the following graphs.
 
 As I might expect, these two algorithms did not vary much in average turnaround time or total turnaround time because the same processes are getting done; the real difference is in wait time, which is even more apparent in the following graphs.
 
-3.
 <img width="366" alt="image" src="https://user-images.githubusercontent.com/90266389/164115364-e4eeda61-36c0-48c1-84cc-8fb33c6900f2.png">
 
 Fig 3. FIFO and SRT average turnaround times for scenarios 1-3.
 
 I think that it is hard to draw any conclusions from this graph without doing a couple more seeds, since there seems to be no trend based on this one seed. I do initially find it odd that scenario 3 for SRT had a higher average turnaround time, because I would expect processes to get done "quicker" in SRT. However, the general increase as you go up the scenarios is apparent.
 
-4.
 <img width="363" alt="image" src="https://user-images.githubusercontent.com/90266389/164115371-2d185f25-2d6a-4972-aa45-1fe6c3b32314.png">
 
 Fig 4. FIFO vs. SRT wait time for scenarios 1-3.
 
  As expected, SRT has a much lower average wait time that FIFO. As mentioned before, this makes sense because since every process arrives at the same time, the most optimal scheduling for low wait time would be SRT; a process does not spend extraneous time in the system, only however much to finish what came before it. In short, SJF/SRT gives the lowest possible average waiting time for a specific set of processes.
 
-5. 
 <img width="365" alt="image" src="https://user-images.githubusercontent.com/90266389/164115380-19838cfd-d67a-453e-9b57-41884d94b924.png">
 
 Fig 5. FIFO vs. SRT total turnaround time (time it took the system to run simulation). 
