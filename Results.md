@@ -4,6 +4,7 @@
 ## Results
 - TT = turnaround time
 - WT = wait time
+- # CS = Number of context switches
 - ST = service time
 - AT = arrival time
 - MR = memory requirement
