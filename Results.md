@@ -47,3 +47,26 @@ One oddity that may point to an error in my program is that the average service 
 
 
 ## Graphs/Visuals
+
+### FIFO Comparison
+<img width="363" alt="image" src="https://user-images.githubusercontent.com/90266389/164115333-a78115b2-211c-4cc5-9b5c-4f5133574a20.png">
+
+Fig 1.
+
+### FIFO vs. SRT
+<img width="364" alt="image" src="https://user-images.githubusercontent.com/90266389/164115355-ef1d6670-a44a-4206-8c8e-7a47e3176024.png">
+
+Fig 2. 
+
+<img width="366" alt="image" src="https://user-images.githubusercontent.com/90266389/164115364-e4eeda61-36c0-48c1-84cc-8fb33c6900f2.png">
+
+Fig 3.
+
+<img width="363" alt="image" src="https://user-images.githubusercontent.com/90266389/164115371-2d185f25-2d6a-4972-aa45-1fe6c3b32314.png">
+
+Fig 4.
+
+<img width="365" alt="image" src="https://user-images.githubusercontent.com/90266389/164115380-19838cfd-d67a-453e-9b57-41884d94b924.png">
+
+Fig 5.
+
