@@ -21,7 +21,7 @@ Algorithms:
 1. First In First Out (FIFO)
 2. Shortest Remaining Time (SRT)
 
-***Note: SRT Scenario 4 is not finished**
+***Note: SRT Scenario 4 is not finished, but logically explained in program and in Overall Simulator Explanation**
 
 ## Links:
 - [Scheduling Methodologies](https://github.com/Kraw616/CSI350_OS_Project1/wiki/Scheduling-Methodologies)
