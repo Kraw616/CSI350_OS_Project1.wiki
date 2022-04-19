@@ -121,7 +121,7 @@ Fig. 2-5. Visual representation of the main algorithm/logic behind the simulator
 
 In FIFO, the process chosen from the queue is the one that arrived first. In SRT, the next process is chosen based on which has the lowest service time. 
 
-### Notes/Scenario Differences
+### Notes/Scenario Implementation Differences
 Note that in scenario 2, a process is only put onto a processor if that processor can hold it. 
 
 In scenario 3, process service times are modified if the processor has a lower speed than 4. For example, if a processor had a speed of 3 GHz, it would take more cycles than if the process was on a 4 GHz processor. Thus, if a process was loaded onto that processor and had an initial service time of 100, it would take ( 100 / (3/4) ) = 133 cycles to complete. If it were on a 2 GHz processor, it would take ( 100 / (2/4) ) = 200 cycles. Conversely, it would only take ( 100 / (4/4) ) = 100 cycles on a 4 GHz processor. In this way, the cycles are standardized to a 4 GHz processor. 
