@@ -94,8 +94,8 @@ If no process arrived in the system by the time we checked, that processor would
 
 
 ## Diagrams
-1.
 
+1.
 ![Flow diagram (1)](https://user-images.githubusercontent.com/90266389/163915314-99e16bf4-9016-4b2e-a9be-d89c8a82ba65.png)
 
 Fig 1. Visual representation of code separation/organization as well as general flow of the program. The main method calls the whole process into motion, followed by a menu prompting the user to choose a scenario and algorithm. Depending on the scenario choice, processes and processors are created accordingly. Based on the user's choice of algorithm, either the FIFO scheduling method is called or the SRT scheduling method is called. Finally, the output each process's service time, wait time, and total time in system and the system's total turnaround time and average wait time is displayed.
