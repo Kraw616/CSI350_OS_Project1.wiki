@@ -1,13 +1,18 @@
 ## Overall Description
+Overall, there are a couple of anomalies in my results that likely stem from some error. However, there are also results that make sense given my understanding of these scheduling methodologies.
+
+The main consistency is that, as predicted, SRT gave significantly lower wait time than FIFO in Scenarios 1-3. This makes sense because SJR (which is non-preemptive SRT) always gives the shortest wait time for processes if they all arrive at the same time. Sadly, we cannot compare Scenario 4, but I would imagine the wait time would be less that FIFO scenario 4.
+
 
 
 ## Results
 - TT = turnaround time
 - WT = wait time
-- # CS = Number of context switches
+- \# CS = Number of context switches
 - ST = service time
 - AT = arrival time
 - MR = memory requirement
+
 ### FIFO
 
 | Scenario | Seed | Total TT | Avg. TT | Avg. WT | # CS | Avg. ST | Avg. AT | Avg. MR |
