@@ -2,7 +2,7 @@
 Author: Jacob Krawitz
 
 ## Summary:
-This is a simulation of a computer's process scheduler in C++, using different algorithms and strategies discussed in class. Processes are assigned to one of four different processors, which have different characteristics depending on the scenario (see below). There will be 50 processes, all with randomly generated service times and memory requirements. 
+This is a simulation of a computer's process scheduler in C++, using different algorithms and strategies discussed in class. Processes are assigned to one of four different processors, which have different characteristics depending on the scenario (see below). There will be 50 processes, all with randomly generated service times and memory requirements. The algorithms simulated are FIFO (first in first out) and SRT (shortest remaining time). 
 
 
 Scenarios:
