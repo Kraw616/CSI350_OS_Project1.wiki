@@ -81,6 +81,15 @@ Stores finished processes; when they are done, they are push_back()'ed into this
 
 In scenario 4 for both algorithms, processes cannot be scheduled until they have arrived. Thus, when they arrive in the system (total time in system >= the process's arrival time) that process is placed into this queue/vector, which is then used for FIFO and SRT choosing.
 
+## Hypothetical SRT Scenario 4
+
+As mentioned, SRT is a pre-emptive scheduling strategy, meaning that as soon as a process arrives with a shorter remaining time, a process currently on the processor is kicked out in place of it. 
+
+In my program, first, the process queue would be iterated through to see if any of them arrived in the system, and if so, they would be pushed onto the arrived_queue. As usual, the process with the minimum remaining time on the processors would be found, however this time along with the maximum (so that we know what process to replace/preempt). Then, the arrived queue would be iterated through to see if any of their remaining times is less than the minimum's, and if so, the maximum would be replaced with that process. Then, using that new minimum, the total system time would be incremented and the rest of the processes would decrement by that number (like the other scenarios). 
+
+If no process arrived in the system by the time we checked, that processor would be idle until something arrived, which I represented by having that processor hold a holder_process. What tripped me up was what to do if multiple processors were empty, and not just the processor with the minimum process; do they get filled instantly when any process arrives? This was hard to implement if I wasn't going 1 cycle at a time, and constantly checking if a process had arrived.
+
+
 ## Diagrams
 1.
 
