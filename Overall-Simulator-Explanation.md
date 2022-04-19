@@ -1,17 +1,81 @@
+## Code Organization
+
+The program is organized into 2 header .h files and 5 .cpp files:
+
+- processes.h
+
+Defines the class Process and Processor, used to store data needed to simulate a process's representation and a processor's capabilities. 
+
+- functions.h
+
+Contains method header comments and declarations for every method used in the .cpp files. Included by every subsequent file so that the program may be split up into multiple files.
+
+---
+- setup.cpp
+
+Performs all functions necessary prior to the actual scheduling simulation; prompts user for choosing a scenario and algorithm, seeds and creates 50 processes and 4 processors accordingly, as well as defines other extraneous functions such as comparing arrival and service time methods. 
+
+- fifo_and_srt.cpp
+
+Defines methods that return the appropriate process to schedule next for FIFO and SRT, depending on the scenario. For example, a fifo() call in scenario 1 would return the front element of the process queue. Contains overloaded methods for scenario 4, because in that case the only parameter would be the queue of the arrived processes, rather than the whole process queue.
+
+- scheduling_fifo.cpp
+
+Contains the definition for the actual schedule_fifo() method. Taking into account the scenario chosen, loads initial processes onto the processors and performs a simulated FIFO schedule (details below). At the end, outputs each process in the order they were finished along with their service time, arrival time, memory requirement, wait time, and total time in the system. 
+
+- scheduling_srt.cpp
+
+Contains the definition for the actual schedule_SRT() method. Taking into account the scenario chosen, loads initial processes onto the processors and performs a simulated SRT schedule (details below). At the end, outputs each process in the order they were finished along with their service time, arrival time, memory requirement, wait time, and total time in the system. Similar to FIFO, although the process queue is sorted by service time at the beginning to simulate the shortest job being first (and reduce iterations through the process queue). 
+
+- main.cpp
+
+Contains the main method, the driver code. Stores the user's choice of scenario and algorithm through running their respective methods, and feeds these values into the other setup methods. If the chosen algorithm is 1 (FIFO), runs the schedule_fifo() method; otherwise runs the schedule_SRT() method. 
+
 ## Data Storage Components
 
-For FIFO, a queue is used to store the processes that need work done so that the first process that comes in is the first process to be finished.
+As previously mentioned, I decided to represent a process in the system using objects defined by a Process class. Class attributes include: id, service time, arrival time, memory requirement, wait time, turnaround time, and cycles worked (cycles remaining). 
 
-A list is used to store the four processors, so it can be easily iterated through and indexed.
+To represent a processor, I also chose a Processor class. The attributes in this class are: id, speed, memory capability, current process (what process is currently on the processor getting work down), and a boolean for if the processor currently has a process on it.
 
-To be continued/changed...?
+In order to perform this project, it was important to decide on a data structure/component to hold all the processes on the system; the process_queue. The data structure I found most convenient for this purpose was the vector. The vector has methods such as push_back() and pop_back(), which allowed it to act like a queue for FIFO, but also allowed for indexing (unlike a pure queue) to find shortest service times for SRT and search for a process that fits in a processor in scenario 2. Major vectors used:
+- vector<Processor> processor_list
+
+Stores the 4 processors; needed to iterate through them.
+
+- vector<Process> process_queue
+
+Stores the 50 processes.
+
+- vector<Process> finished_vector
+
+Stores finished processes; when they are done, they are push_back()'ed into this vector, which retains the order they were done in.
+
+- vector<Process> arrived_queue
+
+In scenario 4 for both algorithms, processes cannot be scheduled until they have arrived. Thus, when they arrive in the system (total time in system >= the process's arrival time) that process is placed into this queue/vector, which is then used for FIFO and SRT choosing.
 
 ## Pieces of Functionality
 
-## Code Organization
+The main pieces of functionality is as follows:
 
-The code is broadly organized so that the processes and processors are created based on whatever scenario and algorithm the user chooses; if the user chooses scenario one, the processors (P1, P2, P3, P4) are all built identically, for example.
-
-The Processor class has an attribute list for its current processes that is holding, as well as a maximum memory requirement. A process is only added to a processor's list if adding it would not exceed the processor's maximum memory capacity. 
+- Presenting the user with a menu and prompting them for choices
+- Randomly seeding and generating 50 process objects depending on scenario choice
+- Generating 4 processor objects depending on scenario
+- Simulating FIFO scheduling
+  - With standard processor capabilities (Scenario 1)
+  - With varying processor memory capabilities (Scenario 2)
+  - With varying processor speeds (Scenario 3)
+  - With varying process arrival times (Scenario 4)
+- Simulating SRT scheduling
+  - With standard processor capabilities (Scenario 1)
+  - With varying processor memory capabilities (Scenario 2)
+  - With varying processor speeds (Scenario 3)
+  - With varying process arrival times (Scenario 4)
+- Calculating and outputting information such as:
+  - Each process's service time, wait time, total time in system, etc.
+  - Overall total turnaround time for the system, average wait time, and number of incurred context switches
 
 ## Diagrams
+![Flow diagram (1)](https://user-images.githubusercontent.com/90266389/163915314-99e16bf4-9016-4b2e-a9be-d89c8a82ba65.png)
+Fig 1. Visual representation of code separation/organization as well as general flow of the program. The main method calls the whole process into motion, followed by a menu prompting the user to choose a scenario and algorithm. Depending on the scenario choice, processes and processors are created accordingly. Based on the user's choice of algorithm, either the FIFO scheduling method is called or the SRT scheduling method is called. Finally, the output each process's service time, wait time, and total time in system and the system's total turnaround time and average wait time is displayed.
+
