@@ -32,6 +32,10 @@ Another artifact in the data comes from the FIFO scenario 4 output. It was my pr
 |    3     |  30  |24865071895|497301437|4949202863| 54 |973341981|    0    |    4    |         
 |    4     |  30  |8239730643 |164794612|3057326922| 54 |607427815|600469996|    4    |
 
+Table 1. Tabular form of results for the scheduling simulation using the FIFO algorithm. Here, results are shown for 2 separate seeds (5 & 30), and stats are shown for each scenario (1-4). 
+
+As you can see, average memory requirement did not change because a range between 1-8 is randomly assigned. Arrival time is not considered until scenario 4, hence the 0's. Interpretation follows in the "Graphs/Visuals & Discussion" section below.
+
 ### SRT
 
 | Scenario | Seed | Total TT | Avg. TT | Avg. WT | # CS | Avg. ST | Avg. AT | Avg. MR |
@@ -46,6 +50,9 @@ Another artifact in the data comes from the FIFO scenario 4 output. It was my pr
 |    2     |  30  |16413729461|328274589|3427693746| 51 |683021308|    0    |    4    |         
 |    3     |  30  |23721967334|474439346|3099702800| 54 |902509991|    0    |    4    |         
 
+Table 2. Tabular form of results for the scheduling simulation using the SRT algorithm. Here, results are shown for 2 separate seeds (5 & 30), and stats are shown for each scenario (1-3). 
+
+As you can see, average memory requirement did not change because a range between 1-8 is randomly assigned. Arrival time is not considered until scenario 4 (not shown), hence the 0's. Interpretation follows in the "Graphs/Visuals & Discussion" section below.
 
 ## Graphs/Visuals & Discussion
 
