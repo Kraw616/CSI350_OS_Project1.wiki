@@ -25,6 +25,8 @@ Turnaround time calculation for each process:
 Wait time calculation for each process:
 - Total turnaround time of the system (how long system has been running) - that process's service time
 
+Context switches are incurred every time a process is swapped onto a processor (including the initial 4 switches).
+
 ## Code Organization
 
 The program is organized into 2 header .h files and 5 .cpp files:
@@ -37,7 +39,6 @@ Defines the class Process and Processor, used to store data needed to simulate a
 
 Contains method header comments and declarations for every method used in the .cpp files. Included by every subsequent file so that the program may be split up into multiple files.
 
----
 - setup.cpp
 
 Performs all functions necessary prior to the actual scheduling simulation; prompts user for choosing a scenario and algorithm, seeds and creates 50 processes and 4 processors accordingly, as well as defines other extraneous functions such as comparing arrival and service time methods. 
@@ -57,6 +58,8 @@ Contains the definition for the actual schedule_SRT() method. Taking into accoun
 - main.cpp
 
 Contains the main method, the driver code. Stores the user's choice of scenario and algorithm through running their respective methods, and feeds these values into the other setup methods. If the chosen algorithm is 1 (FIFO), runs the schedule_fifo() method; otherwise runs the schedule_SRT() method. 
+
+Another note on code organization is that the main loop for the scheduler (for most of the scenarios) is while(!process_queue.empty()), meaning that the simulation loops while there are processes in the queue. However, at process 46, there are 4 processes that still need to have work done on the processors, while there are 0 left in the process queue. To remedy this, after each while loop for each scenario, there is another check to see if any processors still have a process, and if so, to keep running the simulation. 
 
 ## Data Storage Components
 
@@ -116,7 +119,10 @@ Fig 1. Visual representation of code separation/organization as well as general 
 
 Fig. 2-5. Visual representation of the main algorithm/logic behind the simulator, though this example is FIFO Scenario 1 and using example (smaller) numbers. First, 4 processes are preloaded onto the four processors at time point 4 (incurring 4 initial context switches). Then, the minimum remaining time of the processes on the processors is found, and each process's service time is subtracted by that amount. The total time of the system is incremented by the minimum process's service time. In this way, each "cycle" increments time of the system by the lowest process's service time, and the other processes are updated accordingly to match that change in cycles done. When a process is pushed onto the finished queue, its turnaround/wait times are also calculated.
 
-In FIFO, the process chosen from the queue is the one that arrived first. In SRT, the next process is chosen based on which has the lowest service time. Note that in scenario 4, there is a separate arrived_queue that is populated once processes arrive from the process queue. 
+In FIFO, the process chosen from the queue is the one that arrived first. In SRT, the next process is chosen based on which has the lowest service time. 
 
+Note that in scenario 2, a process is only put onto a processor if that processor can hold it. 
 
+In scenario 3, process service times are modified if the processor has a lower speed than 4. For example, if a processor had a speed of 3 GHz, it would take more cycles than if the process was on a 4 GHz processor. Thus, if a process was loaded onto that processor and had an initial service time of 100, it would take ( 100 / (3/4) ) = 133 cycles to complete. If it were on a 2 GHz processor, it would take ( 100 / (2/4) ) = 200 cycles. Conversely, it would only take ( 100 / (4/4) ) = 100 cycles on a 4 GHz processor. In this way, the cycles are standardized to a 4 GHz processor. 
 
+In scenario 4, there is a separate arrived_queue that is populated once processes arrive from the process queue, which processors take from.  
