@@ -14,7 +14,7 @@ The main pieces of functionality is as follows:
   - With standard processor capabilities (Scenario 1)
   - With varying processor memory capabilities (Scenario 2)
   - With varying processor speeds (Scenario 3)
-  - With varying process arrival times (Scenario 4)
+  - With varying process arrival times (Scenario 4) ***Note: Unfinished, best try/logic in program scheduling_srt.cpp**
 - Calculating and outputting information such as:
   - Each process's service time, wait time, total time in system, etc.
   - Overall total turnaround time for the system, average wait time, and number of incurred context switches
