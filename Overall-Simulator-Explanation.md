@@ -77,6 +77,7 @@ The main pieces of functionality is as follows:
 
 Turnaround time calculation for each process:
 - When the process finished (time of the system when process finishes) - that process's arrival time
+
 Wait time calculation for each process:
 - Total turnaround time of the system (how long system has been running) - that process's service time
 
