@@ -1,36 +1,27 @@
 ## Overall Description
 
+TT = turnaround time
+WT = wait time
+ST = service time
+AT = arrival time
+MR = memory requirement
 
 ## FIFO
 
-### Scenario 1
-Comparison
-* Total turnaround time:
-* Average turnaround time:
-* Average wait time:
-* Number of context switches: 
-
-Statistics
-* Average service time:
-* Average arrival time: 
-* Average memory requirements: 
-* Seed value used: 
-
-### Scenario 2
-
-### Scenario 3
-
-### Scenario 4
-
+| Scenario | Seed | Total TT | Avg. TT | Avg. WT | # CS | Avg. ST | Avg. AT | Avg. MR |
+| :------: | :--: | :------: | :-----: | :-----: | :--: | :-----: | :-----: | :-----: |
+|    1     |  5   |10056068931|201121378|4411199619| 54 |         |         |         |
+|    2     |  5   |15334414818|306688296|5660803734| 51 |         |         |         |
+|    3     |  5   |17248511330|344970226|5425610650| 54 |         |         |         |
+|    4     |  5   |9596548466 |191930969|3958315426| 54 |         |         |         |
 
 ## SRT
 
-### Scenario 1
-
-### Scenario 2
-
-### Scenario 3
-
-### Scenario 4
+| Scenario | Seed | Total TT | Avg. TT | Avg. WT | # CS | Avg. ST | Avg. AT | Avg. MR |
+| :------: | :--: | :------: | :-----: | :-----: | :--: | :-----: | :-----: | :-----: |
+|    1     |  5   |10165958036|203319160|3192797521| 54 |         |         |         |
+|    2     |  5   |14976217513|299524350|4027971350| 52 |         |         |         |
+|    3     |  5   |18299787290|365995745|3856032448| 54 |         |         |         |
+|    4     |  5   |           |          |         |    |         |         |         |
 
 ## Graphs/Visuals
