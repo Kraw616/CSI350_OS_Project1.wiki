@@ -75,7 +75,39 @@ The main pieces of functionality is as follows:
   - Each process's service time, wait time, total time in system, etc.
   - Overall total turnaround time for the system, average wait time, and number of incurred context switches
 
+Turnaround time calculation for each process:
+- When the process finished (time of the system when process finishes) - that process's arrival time
+Wait time calculation for each process:
+- Total turnaround time of the system (how long system has been running) - that process's service time
+
+
 ## Diagrams
+1.
+
 ![Flow diagram (1)](https://user-images.githubusercontent.com/90266389/163915314-99e16bf4-9016-4b2e-a9be-d89c8a82ba65.png)
+
 Fig 1. Visual representation of code separation/organization as well as general flow of the program. The main method calls the whole process into motion, followed by a menu prompting the user to choose a scenario and algorithm. Depending on the scenario choice, processes and processors are created accordingly. Based on the user's choice of algorithm, either the FIFO scheduling method is called or the SRT scheduling method is called. Finally, the output each process's service time, wait time, and total time in system and the system's total turnaround time and average wait time is displayed.
+
+2.
+
+![Preloading](https://user-images.githubusercontent.com/90266389/164052937-7ae472a5-b063-4328-9241-93c054129cfa.png)
+---
+3.
+
+![First Cycle](https://user-images.githubusercontent.com/90266389/164052957-c97dd91e-347a-4015-ad38-6669fb17272d.png)
+---
+4.
+
+![Second Cycle](https://user-images.githubusercontent.com/90266389/164053022-f706d096-9f5f-48f5-ba37-103396ceb6d0.png)
+
+---
+5.
+
+![Third Cycle](https://user-images.githubusercontent.com/90266389/164053021-4719c7b9-5789-419d-890b-fc614873e7e9.png)
+
+Fig. 2-5. Visual representation of the main algorithm/logic behind the simulator, though this example is FIFO Scenario 1. First, 4 processes are preloaded onto the four processors at time point 4 (incurring 4 initial context switches). Then, the minimum remaining time of the processes on the processors is found, and each process's service time is subtracted by that amount. The total time of the system is incremented by the minimum process's service time. In this way, each "cycle" increments time of the system by the lowest process's service time, and the other processes are updated accordingly to match that change in cycles done. When a process is pushed onto the finished queue, its turnaround/wait times are also calculated.
+
+In FIFO, the process chosen from the queue is the one that arrived first. In SRT, the next process is chosen based on which has the lowest service time. Note that in scenario 4, there is a separate arrived_queue that is populated once processes arrive from the process queue. 
+
+
 
