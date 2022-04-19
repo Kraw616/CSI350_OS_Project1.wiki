@@ -1,3 +1,30 @@
+## Pieces of Functionality
+
+The main pieces of functionality is as follows:
+
+- Presenting the user with a menu and prompting them for choices
+- Randomly seeding and generating 50 process objects depending on scenario choice
+- Generating 4 processor objects depending on scenario
+- Simulating FIFO scheduling
+  - With standard processor capabilities (Scenario 1)
+  - With varying processor memory capabilities (Scenario 2)
+  - With varying processor speeds (Scenario 3)
+  - With varying process arrival times (Scenario 4)
+- Simulating SRT scheduling
+  - With standard processor capabilities (Scenario 1)
+  - With varying processor memory capabilities (Scenario 2)
+  - With varying processor speeds (Scenario 3)
+  - With varying process arrival times (Scenario 4)
+- Calculating and outputting information such as:
+  - Each process's service time, wait time, total time in system, etc.
+  - Overall total turnaround time for the system, average wait time, and number of incurred context switches
+
+Turnaround time calculation for each process:
+- When the process finished (time of the system when process finishes) - that process's arrival time
+
+Wait time calculation for each process:
+- Total turnaround time of the system (how long system has been running) - that process's service time
+
 ## Code Organization
 
 The program is organized into 2 header .h files and 5 .cpp files:
@@ -53,34 +80,6 @@ Stores finished processes; when they are done, they are push_back()'ed into this
 - vector<Process> arrived_queue
 
 In scenario 4 for both algorithms, processes cannot be scheduled until they have arrived. Thus, when they arrive in the system (total time in system >= the process's arrival time) that process is placed into this queue/vector, which is then used for FIFO and SRT choosing.
-
-## Pieces of Functionality
-
-The main pieces of functionality is as follows:
-
-- Presenting the user with a menu and prompting them for choices
-- Randomly seeding and generating 50 process objects depending on scenario choice
-- Generating 4 processor objects depending on scenario
-- Simulating FIFO scheduling
-  - With standard processor capabilities (Scenario 1)
-  - With varying processor memory capabilities (Scenario 2)
-  - With varying processor speeds (Scenario 3)
-  - With varying process arrival times (Scenario 4)
-- Simulating SRT scheduling
-  - With standard processor capabilities (Scenario 1)
-  - With varying processor memory capabilities (Scenario 2)
-  - With varying processor speeds (Scenario 3)
-  - With varying process arrival times (Scenario 4)
-- Calculating and outputting information such as:
-  - Each process's service time, wait time, total time in system, etc.
-  - Overall total turnaround time for the system, average wait time, and number of incurred context switches
-
-Turnaround time calculation for each process:
-- When the process finished (time of the system when process finishes) - that process's arrival time
-
-Wait time calculation for each process:
-- Total turnaround time of the system (how long system has been running) - that process's service time
-
 
 ## Diagrams
 1.
